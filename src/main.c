@@ -1,7 +1,7 @@
 #include <stdio.h>
-#include <assistant_ia.h>
+#include <assistant.h>
 
 int main(void) {
-    lancerAssistant();
+    runAssistant();
     return 0;
 }
