@@ -1,12 +1,12 @@
-# Pipeline : construit le projet avec CMake puis lance les tests (GoogleTest).
-# A adapter si le depot de Hakim propose une image avec cmake deja installe.
+# Pipeline: builds the project with CMake, then runs the tests (GoogleTest).
+# Adapt if Hakim's repository provides an image with cmake already installed.
 
 stages:
   - build
   - test
 
 default:
-  image: gcc:13   # gcc + g++ + git (git sert a FetchContent) ; cmake est installe ci-dessous
+  image: gcc:13   # gcc + g++ + git (git is used by FetchContent); cmake is installed below
 
 build:
   stage: build
@@ -24,7 +24,7 @@ test:
   stage: test
   needs: [build]
   before_script:
-    - apt-get update -qq && apt-get install -y -qq cmake libsqlite3-dev  # fournit ctest
+    - apt-get update -qq && apt-get install -y -qq cmake libsqlite3-dev  # provides ctest
   script:
     - ctest --test-dir build --output-on-failure --output-junit test-results.xml
   artifacts:
